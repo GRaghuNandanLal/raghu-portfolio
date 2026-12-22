@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Raghu Garikipati portfolio</title>
+<meta name="claude:search" content="Personal portfolio website of a software engineer who works on LLM applications. Large plain type on white, a yellow band with a playable invoice-matching demo, a dark flow diagram of a research agent system, then skills, education, certifications and a contact form. Has a light and dark switch. Also: developer portfolio, personal site, online resume.">
+<meta name="description" content="Raghu Nandan Lal Garikipati, software engineer working on LLM applications in Python. Projects, experience and contact.">
+<meta property="og:title" content="Raghu Nandan Lal Garikipati">
+<meta property="og:description" content="Software engineer working on LLM applications in Python.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffdf5e'/%3E%3Cpath d='M10 6h9a6 6 0 0 1 2 11.600L25 26h-5l-4-8h-2v8h-4z' fill='%2317182e'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap">
+<style>
+/* Tokens and base */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111222);--ink:light-dark(#17182e,#eeedf7);--soft:light-dark(#5a5b74,#a9a9c4);--line:light-dark(#d9d9e3,#33344f);--mark:light-dark(#ffdf5e,#6b5600);--link:light-dark(#b30f46,#ff8fb0);--gap:clamp(72px,11vw,150px)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+.wrap{max-width:1120px;margin-inline:auto;padding-inline:max(4vw,18px)}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}
+h2{font-size:clamp(34px,5.4vw,60px);line-height:1.02;font-weight:700;font-stretch:82%;letter-spacing:-.01em;text-wrap:balance}
+h3{font-size:19px;line-height:1.3;font-weight:650}
+p+p{margin-top:1em}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:4px}a:hover{color:var(--link)}
+:focus-visible{outline:3px solid var(--link);outline-offset:3px}
+.nb{white-space:nowrap}
+.title{font-size:clamp(29px,4.4vw,48px);line-height:1.04;font-weight:700;font-stretch:82%;letter-spacing:-.01em;text-wrap:balance}
+.help{font-size:14px;line-height:1.5;color:var(--soft)}
+.links{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 24px;margin-top:26px}
+.links a{font-weight:650;padding-block:9px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+
+/* Header and intro */
+nav{display:flex;align-items:center;flex-wrap:wrap;gap:0 26px;padding-block:16px;font-size:16px}
+nav a{text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+#theme{margin-left:auto;width:44px;height:44px;padding:0;border:0;background:none;color:inherit;cursor:pointer;display:grid;place-items:center}
+.intro{padding-block:clamp(48px,9vw,120px) var(--gap)}
+h1{font-size:clamp(46px,10.4vw,124px);line-height:.9;font-weight:750;font-stretch:76%;letter-spacing:-.02em}
+.intro div{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:28px clamp(32px,8vw,110px);margin-top:clamp(28px,4vw,52px);align-items:end}
+.intro p{font-size:clamp(19px,2.1vw,23px);line-height:1.5}
+.intro .links{margin:0;justify-content:flex-end}
+
+.links .resume{flex-basis:100%;width:100%;text-align:center;background:var(--ink);color:var(--bg);text-decoration:none;font-size:18px;padding:13px 24px;border-radius:3px;margin-bottom:8px}.links .resume:hover{background:var(--link);color:var(--bg)}
+
+/* Projects: every row shares one grid, label column then content column */
+.project+.project{margin-top:clamp(72px,9vw,120px)}
+.row{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:18px clamp(32px,6vw,84px);align-items:start;padding-block:clamp(28px,3.4vw,40px);border-top:1px solid var(--line)}
+.row.first{border-top:2px solid var(--ink);margin-top:clamp(18px,2.4vw,28px)}
+.side h4{margin:0;font-size:19px;line-height:1.35;font-weight:650}.side .help{margin:0;max-width:34ch}.side h4+.help{margin-top:6px}
+.side .links{margin:2px 0 4px}.side img{display:block;width:100%;height:auto;margin-top:18px}
+.demo{background:#ffdf5e;color:#17182e;padding:clamp(16px,2.6vw,26px)}
+.slips{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) minmax(0,1fr);gap:12px}
+.slip{padding:14px 14px 18px}.slip:nth-child(1){background:#fff}.slip:nth-child(2){background:#ffb3c7}.slip:nth-child(3){background:#d9f0ff}
+.slip h5{margin:0;font-size:16px;line-height:1.25;font-weight:700;border-bottom:2px solid;padding-bottom:8px}
+.slip dt{font-size:14px;line-height:1.4;margin-top:12px}.slip dd{font-size:20px;line-height:44px;font-weight:700;font-variant-numeric:tabular-nums}
+.step{display:flex;align-items:center;justify-content:space-between;gap:4px}.step dd{font-size:18px}
+.step button{width:44px;height:44px;flex:none;padding:0;border:2px solid #17182e;border-radius:3px;background:#fff;color:#17182e;font:700 22px/1 Archivo,Arial,sans-serif;cursor:pointer}
+.step button:hover{background:#17182e;color:#fff}
+#verdict{margin-top:12px;padding:14px 18px;min-height:84px;background:#17182e;color:#fff}
+#verdict strong{display:block;font-size:20px}#verdict.bad{background:#b30f46}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 20px}
+.nums b{display:block;font-size:32px;line-height:1.1;font-weight:700;font-stretch:78%;letter-spacing:-.01em;white-space:nowrap}
+.nums span{display:block;margin-top:8px;font-size:15px;line-height:1.45}
+details{margin-top:12px}summary{cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;padding-block:10px;width:fit-content}details p{max-width:46ch}
+.steps{width:100%;border-collapse:collapse;table-layout:fixed}
+.steps th,.steps td{text-align:left;vertical-align:top;padding:12px 16px 12px 0;border-top:1px solid var(--line);font-size:16px;line-height:1.5}
+.steps th{font-weight:650}.steps th:nth-child(1){width:23%}.steps th:nth-child(2){width:23%}
+.steps thead th{border:0;font-size:14px;font-weight:400;color:var(--soft);padding-block:3px 8px}.steps tr:last-child td,.steps tbody tr:last-child th{padding-bottom:0}
+mark{background:var(--mark);color:inherit;padding:1px 6px;margin-left:-6px}
+
+/* Experience, skills, education, certifications, contact */
+section{margin-top:var(--gap)}#experience{margin-top:0}#projects>h2{margin-bottom:clamp(36px,5vw,60px)}
+.job{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:10px clamp(32px,6vw,84px);margin-top:clamp(40px,5vw,64px)}
+.job>div p{color:var(--soft);margin:0}
+.job.now h3{font-size:25px;font-stretch:90%}
+.job ul{list-style:none}.job li+li{margin-top:.75em}
+.back{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:0 clamp(32px,6vw,84px);margin-top:40px}
+.back dt{font-weight:650;padding-top:18px}.back dd{padding-block:18px 26px;border-bottom:1px solid var(--line)}.back dd:last-child{border:0}.back dd span{color:var(--soft);white-space:nowrap}
+.certs{list-style:none;margin-top:40px;border-top:1px solid var(--line)}.certs li{padding-block:15px;border-bottom:1px solid var(--line)}.certs span{color:var(--soft);white-space:nowrap}
+#contact{padding-bottom:clamp(64px,9vw,120px)}.sub{margin-top:18px;max-width:58ch;font-size:19px}
+.contact-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,64px);margin-top:clamp(36px,5vw,56px);align-items:start}
+.contact-card h3,#thankYouMessage h3{font-size:26px;line-height:1.15;font-stretch:88%}
+.contact-card dl{margin:18px 0 28px}.contact-card dt{font-size:14px;color:var(--soft);padding-top:14px}.contact-card dd{padding-bottom:14px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.form-card{background:light-dark(#f4f4f8,#1b1c31);padding:clamp(20px,3.4vw,36px)}
+.form-card label{display:block;font-weight:650;margin-bottom:6px}
+.form-card input,.form-card textarea{display:block;width:100%;font:inherit;color:inherit;background:var(--bg);border:1px solid light-dark(#8b8ca3,#6c6d8c);border-radius:3px;padding:11px 13px;margin-bottom:20px}
+.form-card textarea{resize:vertical;min-height:140px}.form-card ::placeholder{color:var(--soft);opacity:1}
+.cta{display:block;width:100%;font:650 18px/1.4 Archivo,Arial,sans-serif;text-align:center;text-decoration:none;color:var(--bg);background:var(--ink);border:0;border-radius:3px;padding:14px 24px;cursor:pointer}.cta:hover{background:var(--link);color:var(--bg)}.cta:disabled{opacity:.6;cursor:default}
+#formError{margin-top:14px;color:var(--link)}#thankYouMessage{outline:0}#thankYouMessage p{margin-top:10px}
+#copy,#again{font:inherit;font-weight:650;color:inherit;background:none;border:0;padding:9px 0;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;cursor:pointer}#copy{font-size:15px;margin-left:10px;padding-block:4px}#copy:hover,#again:hover{color:var(--link)}#again{margin-top:12px}
+
+@media(max-width:820px){
+  nav{gap:0 18px}nav a:first-child{width:calc(100% - 66px)}#theme{order:-1;margin:0}nav a:first-child{order:-2}
+  .intro div,.contact-grid{grid-template-columns:minmax(0,1fr)}
+  .intro .links{justify-content:flex-start}.links .resume{flex-basis:auto;width:auto;margin-right:calc(100% - 230px)}
+}
+@media(max-width:1060px){.row{grid-template-columns:minmax(0,1fr)}.side .help{max-width:none}.side img{max-width:340px}}
+@media(max-width:640px){
+  .job,.back{grid-template-columns:minmax(0,1fr)}.back dt{padding-bottom:0}.back dd{padding-top:4px}
+  .slips{grid-template-columns:repeat(2,minmax(0,1fr))}.slip:nth-child(2){grid-column:1/-1;grid-row:2}.nums{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .steps th,.steps td{font-size:15px;padding-right:10px}.steps th:nth-child(1){width:29%}.steps th:nth-child(2){width:25%}
+}
+</style>
+</head>
+<body>
+<header class="wrap">
+<nav aria-label="Main"><a href="#top">Raghu Garikipati</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#certifications">Certifications</a><a href="#contact">Contact</a><button id="theme" aria-label="Switch between light and dark"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M11 2.500a8.500 8.500 0 0 1 0 17z" fill="currentColor"/></svg></button></nav>
+<div class="intro" id="top">
+<h1>Raghu Nandan Lal Garikipati</h1>
+<div>
+<p>I’m a software engineer at Thea Solutions, where I build Python and FastAPI services for LLM workflows. Before this I worked on healthcare GenAI applications at TCS, then did my master’s in computer science at the University of North Texas.</p>
+<p class="links"><a class="resume" href="Raghu_Nandan_Lal_Garikipati_Resume.pdf" download>Download resume</a><a href="https://github.com/GRaghuNandanLal">GitHub</a><a href="https://www.linkedin.com/in/raghu-nandan-lal-garikipati">LinkedIn</a><a href="#contact">Email</a></p>
+</div>
+</div>
+</header>
+
+<main>
+<section class="wrap" id="experience">
+<h2>Experience</h2>
+<article class="job now"><div><h3>Software Developer Engineer</h3><p>Thea Solutions LLC</p><p>Sep 2026 – present</p></div><ul><li>Design and deploy Python and FastAPI microservices for low-latency LLM workflows, including LangChain orchestration and structured tool calling.</li><li>Build the persistence, session memory and retrieval layers on PostgreSQL, MySQL, MongoDB and Redis.</li><li>Automate containerized CI/CD with Jenkins, Docker and Kubernetes on AWS and Azure.</li><li>Lead peer code reviews and mentor junior developers on API security and scalability.</li></ul></article>
+<article class="job"><div><h3>Systems Engineer (GenAI Developer)</h3><p>Tata Consultancy Services</p><p>Dec 2023 – Jul 2024</p></div><ul><li>Implemented a speech-to-prescription tool that turns physician conversations into structured clinical documentation, which cut down on manual data entry for healthcare staff.</li><li>Built proof-of-concept GenAI applications with OpenAI APIs and LangChain.</li><li>Improved retrieval quality and response latency by refining prompts and tuning vector search queries in MySQL.</li></ul></article>
+<article class="job"><div><h3>Web Developer Intern (Front End Developer)</h3><p>Simulated Virtual Solutions</p><p>May 2023 – Aug 2023</p></div><ul><li>Refactored core UI modules in HTML, CSS and JavaScript for maintainability and WCAG compliance, and worked on responsive layouts and page load times.</li></ul></article>
+<article class="job"><div><h3>Graduate Intern Trainee (Automation Engineer)</h3><p>Tata Consultancy Services</p><p>Feb 2023 – May 2023</p></div><ul><li>Wrote Python utilities for SAP procurement and financial reconciliation workflows, plus validation scripts for transactional logs that replaced manual audits.</li></ul></article>
+<article class="job"><div><h3>Automation Developer Intern</h3><p>AB InBev GCC</p><p>Jul 2022 – Dec 2022</p></div><ul><li>Built and deployed Blue Prism RPA bots with SQL backends, saving an estimated 120 hours per month.</li><li>Improved audit logging so that every bot run left a record for compliance reviews.</li></ul></article>
+</section>
+
+<section id="projects">
+<h2 class="wrap">Projects</h2>
+<!-- Tally -->
+<article class="wrap project">
+<h3 class="title">Tally Reconciliation <span class="nb">Multi-Agent</span> System</h3>
+<div class="row first">
+<div class="side">
+<p class="help">Python, LangGraph, FastAPI, PostgreSQL, Docker</p>
+<p class="links"><a href="https://tally-recon.onrender.com">Live demo</a> <a href="https://github.com/GRaghuNandanLal/tally-reconciliation-multi-agent-system">Source code</a></p>
+<p class="help">Both demos are on free-tier hosting and may take a minute to load.</p>
+</div>
+<div>
+<p>Before a company pays a supplier, someone has to check the invoice against the purchase order and the goods receipt. Tally does that three-way match. An LLM handles field extraction and mismatch summaries, while plain Python runs the actual comparison logic. Every exception waits for a person to approve it.</p>
+<p>Uploads are treated as untrusted, so there’s a prompt-injection screen on the way in, and LLM output has to pass a Pydantic schema before anything else uses it. Model calls have retries, circuit breakers and a spending cap. The repo has 863 tests at 97.8% coverage, and CI deploys every push.</p>
+</div>
+</div>
+<div class="row">
+<div class="side">
+<h4>Try the matching rule</h4>
+<p class="help">Change the units or the price on the invoice. Sample numbers, and only two of Tally’s checks.</p>
+</div>
+<div>
+<div class="demo">
+<div class="slips">
+<div class="slip"><h5>Purchase order</h5><dl><dt>Units ordered</dt><dd>40</dd><dt>Unit price</dt><dd>$50.00</dd></dl></div>
+<div class="slip"><h5>Supplier invoice</h5><dl><dt>Units billed</dt><div class="step"><button id="qd" aria-label="Bill one unit fewer">−</button><dd id="q">40</dd><button id="qu" aria-label="Bill one unit more">+</button></div><dt>Unit price</dt><div class="step"><button id="pd" aria-label="Lower the unit price">−</button><dd id="p">$51.50</dd><button id="pu" aria-label="Raise the unit price">+</button></div></dl></div>
+<div class="slip"><h5>Goods receipt</h5><dl><dt>Units received</dt><dd>40</dd></dl></div>
+</div>
+<div id="verdict" class="bad" role="status"><strong>Price variance</strong>Billed 3.0% over the order, and the limit is 2%. This would go to a reviewer.</div>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="side">
+<h4>End-to-end evaluation</h4>
+<p class="help">100 synthetic document sets, run with <span class="nb">gpt-6-luna</span>.</p>
+<details class="help"><summary>Limits of this test:</summary>
+<p>I generated the documents, and real supplier paperwork is messier. The live demo uses a different model for uploads, which this run doesn’t cover.</p></details>
+</div>
+<div>
+<div class="nums"><div><b>88 / 88</b><span>planted discrepancies caught (F1 0.99)</span></div><div><b>0 / 22</b><span>clean sets flagged by mistake</span></div><div><b>99.9%</b><span>of 8,966 fields read correctly</span></div><div><b>$0.002</b><span>average model cost per document set</span></div></div>
+</div>
+</div>
+<div class="row">
+<div class="side">
+<h4>How it works</h4>
+</div>
+<div>
+<table class="steps" aria-label="Tally pipeline">
+<thead><tr><th scope="col">Step</th> <th scope="col">Done by</th> <th scope="col">What happens</th></tr></thead>
+<tbody>
+<tr><th scope="row">Intake</th> <td>Code</td> <td>Checks the files, redacts account numbers and screens for prompt injection</td></tr>
+<tr><th scope="row">Extraction</th> <td><mark>LLM</mark></td> <td>Transcribes the fields, which Python then parses</td></tr>
+<tr><th scope="row">Matching</th> <td>Code</td> <td>Compares the three documents</td></tr>
+<tr><th scope="row">Explanation</th> <td><mark>LLM</mark></td> <td>Describes each mismatch using the matcher’s facts</td></tr>
+<tr><th scope="row">Verification</th> <td>Code</td> <td>Rejects any number the matcher didn’t produce</td></tr>
+<tr><th scope="row">Approval</th> <td>Person</td> <td>Approves, rejects or overrides each finding</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</article>
+
+<!-- Aegis -->
+<article class="wrap project">
+<h3 class="title">Aegis Research <span class="nb">Multi-Agent</span> System</h3>
+<div class="row first">
+<div class="side">
+<p class="help">Python, FastAPI, OpenAI APIs, Docker, SSE</p>
+<p class="links"><a href="https://aegis-research.onrender.com" title="May take a minute to wake up">Live demo</a> <a href="https://github.com/GRaghuNandanLal/aegis-research">Source code</a></p>
+</div>
+<div>
+<p>You give it a topic and it writes a brief with citations, streaming progress to the browser as it works. The five agents run in an order set by a state machine I wrote instead of an agent framework. Research questions run in parallel, and there are fallbacks for when the model or search service is down.</p>
+<p>Unsafe input is blocked before any LLM call, prompt-injection attempts are neutralized, and personal data is redacted, with a Luhn check for card numbers. Agents can only use tools on an allowlist. There are 18 unit tests.</p>
+</div>
+</div>
+<div class="row">
+<div class="side">
+<h4>How it works</h4>
+<img width="480" height="460" alt="Flow diagram: the Critic can send work back to the Researcher, and Security wraps the whole run." src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 480 460%22%3E%3Crect width=%22480%22 height=%22460%22 fill=%22%2317182e%22/%3E%3Crect x=%2224%22 y=%2224%22 width=%22432%22 height=%22412%22 fill=%22none%22 stroke=%22%23ffb3c7%22 stroke-width=%222%22 stroke-dasharray=%227 7%22/%3E%3Cg font-family=%22Arial,sans-serif%22 fill=%22%23fff%22%3E%3Ctext x=%2246%22 y=%2267%22 font-size=%2221%22 font-weight=%22700%22 fill=%22%23ffb3c7%22%3ESecurity%3C/text%3E%3Crect x=%2246%22 y=%2292%22 width=%22308%22 height=%2252%22 fill=%22%232b2d52%22/%3E%3Ctext x=%2266%22 y=%22125%22 font-size=%2221%22 font-weight=%22700%22%3EPlanner%3C/text%3E%3Crect x=%2246%22 y=%22180%22 width=%22308%22 height=%2252%22 fill=%22%232b2d52%22/%3E%3Ctext x=%2266%22 y=%22213%22 font-size=%2221%22 font-weight=%22700%22%3EResearcher%3C/text%3E%3Crect x=%2246%22 y=%22268%22 width=%22308%22 height=%2252%22 fill=%22%232b2d52%22/%3E%3Ctext x=%2266%22 y=%22301%22 font-size=%2221%22 font-weight=%22700%22%3ECritic%3C/text%3E%3Crect x=%2246%22 y=%22356%22 width=%22308%22 height=%2252%22 fill=%22%232b2d52%22/%3E%3Ctext x=%2266%22 y=%22389%22 font-size=%2221%22 font-weight=%22700%22%3EWriter%3C/text%3E%3C/g%3E%3Cg fill=%22none%22 stroke=%22%23ffdf5e%22 stroke-width=%222.500%22%3E%3Cpath d=%22M200 148v26m-6-8l6 8 6-8M200 236v26m-6-8l6 8 6-8M200 324v26m-6-8l6 8 6-8%22/%3E%3Cpath d=%22M354 294h40V206h-40m9-6l-9 6 9 6%22/%3E%3C/g%3E%3C/svg%3E">
+</div>
+<div>
+<table class="steps" aria-label="Aegis agents">
+<thead><tr><th scope="col">Step</th> <th scope="col">Done by</th> <th scope="col">What happens</th></tr></thead>
+<tbody>
+<tr><th scope="row">Security</th> <td>Python guardrails</td> <td>Screens input for prompt injection and redacts PII (with Luhn check) before any LLM call; screens the finished report before display.</td></tr>
+<tr><th scope="row">Planner</th> <td><mark>LLM</mark></td> <td>Breaks the user’s topic into focused research questions.</td></tr>
+<tr><th scope="row">Researcher</th> <td><mark>LLM</mark> + Search</td> <td>Runs web searches and summarizes findings in parallel, with fallbacks if a service is unavailable.</td></tr>
+<tr><th scope="row">Critic</th> <td><mark>LLM</mark></td> <td>Reviews findings for gaps and triggers follow-up research when needed.</td></tr>
+<tr><th scope="row">Writer</th> <td><mark>LLM</mark></td> <td>Compiles the vetted findings into a cited brief streamed over SSE.</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</article>
+
+<!-- Smaller projects -->
+<article class="wrap project">
+<h3 class="title">Other projects</h3>
+<div class="row first">
+<div class="side">
+<h4><a href="https://github.com/GRaghuNandanLal/Search-Engine-Text-Parser-Phase-3">Search engine</a></h4>
+</div>
+<div>
+<p>Coursework for Information Retrieval at UNT. It ranks about 5,368 news documents using TF-IDF and cosine similarity. I wrote the tokenizer, Porter stemmer and inverted index with only the Python standard library, and scored the results with precision and recall.</p>
+</div>
+</div>
+<div class="row">
+<div class="side">
+<h4><a href="https://github.com/GRaghuNandanLal/Secure-E-Commerce-Website---mysqlproject.com">SQL practice site</a></h4>
+</div>
+<div>
+<p>A LeetCode-style site for people learning SQL, built with Laravel and MySQL.</p>
+</div>
+</div>
+</article>
+</section>
+
+<section class="wrap" id="skills">
+<h2>Skills</h2>
+<dl class="back">
+<dt>AI and ML</dt><dd>Generative AI, LLMs, RAG, LangChain, OpenAI APIs, prompt engineering, vector search, TensorFlow</dd>
+<dt>Languages and backend</dt><dd>Python, SQL, Java, JavaScript, Kotlin, C, C++, FastAPI, Django, React, REST APIs, Streamlit</dd>
+<dt>Cloud, data and DevOps</dt><dd>AWS, Azure, Docker, Kubernetes, Jenkins, Git, PostgreSQL, MySQL, MongoDB, Redis, Jira, Blue Prism</dd>
+</dl>
+</section>
+
+<section class="wrap" id="education">
+<h2>Education</h2>
+<dl class="back">
+<dt>M.S. in Computer Science</dt><dd>University of North Texas, GPA 4.0 <span>(Aug 2024 – May 2026)</span></dd>
+<dt>B.Tech in Computer Science and Engineering</dt><dd>KL University, India <span>(Jul 2019 – May 2023)</span></dd>
+</dl>
+</section>
+
+<section class="wrap" id="certifications">
+<h2>Certifications</h2>
+<ul class="certs">
+<li>Blue Prism Developer Certification</li>
+<li>Microsoft Certified: Azure AI Fundamentals <span>(Mar 2023)</span></li>
+<li>Microsoft Certified: Azure Fundamentals <span>(Mar 2023)</span></li>
+<li>Data Science Foundations, Level 2, IBM <span>(Apr 2021)</span></li>
+<li>Python for Data Science, Coursera</li>
+</ul>
+</section>
+
+<section class="wrap" id="contact">
+<h2>Contact</h2>
+<p class="sub">I’m looking for AI/ML and GenAI engineering roles. Based in Denton, TX — open to remote work or relocation within the US.</p>
+<div class="contact-grid">
+<div class="contact-card">
+<h3>Let’s Connect</h3>
+<dl>
+<dt>Email</dt><dd><a href="mailto:raghugarikipati.1@gmail.com">raghugarikipati.1@gmail.com</a> <button id="copy" type="button">Copy</button></dd>
+<dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/raghu-nandan-lal-garikipati">raghu-nandan-lal-garikipati</a></dd>
+<dt>GitHub</dt><dd><a href="https://github.com/GRaghuNandanLal">GRaghuNandanLal</a></dd>
+<dt>Location</dt><dd>Denton, TX, USA</dd>
+</dl>
+<a class="cta" href="Raghu_Nandan_Lal_Garikipati_Resume.pdf" download>Download Resume</a>
+</div>
+<div class="form-card">
+<form id="contactForm" action="https://formsubmit.co/raghugarikipati.1@gmail.com" method="POST">
+<input type="hidden" name="_captcha" value="false">
+<input type="hidden" name="_subject" value="New message from portfolio">
+<input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+<label for="name">Your Name</label>
+<input id="name" name="name" type="text" required autocomplete="name" placeholder="Your name">
+<label for="email">Email Address</label>
+<input id="email" name="email" type="email" required autocomplete="email" placeholder="you@example.com">
+<label for="message">Message</label>
+<textarea id="message" name="message" rows="6" required placeholder="Tell me about the role, team, or project..."></textarea>
+<button class="cta" id="send" type="submit">Send Message</button>
+<p id="formError" role="alert" hidden>That didn’t send. Please try again, or email me directly at <a href="mailto:raghugarikipati.1@gmail.com">raghugarikipati.1@gmail.com</a>.</p>
+</form>
+<div id="thankYouMessage" role="status" tabindex="-1" hidden>
+<h3>Thanks, your message was sent.</h3>
+<p>I’ll reply to the email address you gave.</p>
+<button id="again" type="button">Send another</button>
+</div>
+</div>
+</div>
+</section>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+
+// Matching demo: price within 2% of the order, quantity equal to the receipt
+const ORDER={units:40,cents:5000};
+let units=40,cents=5150;
+const draw=()=>{
+  $('q').textContent=units;$('p').textContent='$'+(cents/100).toFixed(2);
+  const pct=(cents-ORDER.cents)/ORDER.cents*100,diff=units-ORDER.units,found=[];
+  if(Math.abs(pct)>2)found.push(['price variance',`Billed ${Math.abs(pct).toFixed(1)}% ${pct>0?'over':'under'} the order, and the limit is 2%.`]);
+  if(diff)found.push(['quantity variance',`Billed ${Math.abs(diff)} ${Math.abs(diff)>1?'units':'unit'} ${diff>0?'more':'fewer'} than received.`]);
+  const title=document.createElement('strong'),names=found.map(f=>f[0]).join(' and ');
+  title.textContent=found.length?names[0].toUpperCase()+names.slice(1):'Match';
+  $('verdict').className=found.length?'bad':'';
+  $('verdict').replaceChildren(title,found.length?found.map(f=>f[1]).join(' ')+' This would go to a reviewer.':'The quantity is exact and the price is within 2%.');
+};
+$('qd').onclick=()=>{units=Math.max(1,units-1);draw()};
+$('qu').onclick=()=>{units=Math.min(99,units+1);draw()};
+$('pd').onclick=()=>{cents=Math.max(4000,cents-25);draw()};
+$('pu').onclick=()=>{cents=Math.min(6000,cents+25);draw()};
+draw();
+
+// Theme switch
+const root=document.documentElement;
+try{const t=localStorage.theme;if(t==='dark'||t==='light')root.dataset.theme=t}catch{}
+$('theme').onclick=()=>{
+  const dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;
+  root.dataset.theme=dark?'light':'dark';
+  try{localStorage.theme=root.dataset.theme}catch{}
+};
+
+// Copy email
+$('copy').onclick=async()=>{
+  let t='Copied';
+  try{await navigator.clipboard.writeText('raghugarikipati.1@gmail.com')}catch{t='Select it to copy'}
+  $('copy').textContent=t;setTimeout(()=>$('copy').textContent='Copy',2500);
+};
+
+// Contact form: send in the background; without JavaScript it posts to FormSubmit normally
+const form=$('contactForm'),send=$('send'),thanks=$('thankYouMessage');
+form.onsubmit=async e=>{
+  e.preventDefault();
+  send.disabled=true;send.textContent='Sending…';$('formError').hidden=true;
+  try{
+    const res=await fetch(form.action.replace('formsubmit.co/','formsubmit.co/ajax/'),{method:'POST',headers:{Accept:'application/json'},body:new FormData(form)});
+    const out=await res.json();
+    if(!res.ok||String(out.success)!=='true')throw new Error(out.message);
+    form.reset();form.hidden=true;thanks.hidden=false;thanks.focus();
+  }catch{$('formError').hidden=false}
+  send.disabled=false;send.textContent='Send Message';
+};
+$('again').onclick=()=>{thanks.hidden=true;form.hidden=false;$('name').focus()};
+}
+</script>
+</body>
+</html>
